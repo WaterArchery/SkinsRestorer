@@ -50,7 +50,7 @@ public class MySQLProvider {
 
         HikariConfig config = new HikariConfig();
         config.setDriverClassName(org.mariadb.jdbc.Driver.class.getName());
-        config.setJdbcUrl("jdbc:mysql://%s:%d/%s?permitMysqlScheme&%s".formatted(host, port, database, options));
+        config.setJdbcUrl("jdbc:mariadb://%s:%d/%s?%s".formatted(host, port, database, options));
         config.setUsername(username);
         config.setPassword(password);
         config.setMaximumPoolSize(maxPoolSize);
